@@ -9,6 +9,7 @@ def test_add():
 def test_subtract():
     assert subtract(10, 5) == 5
     assert subtract(0, 5) == -5
+    assert subtract(-3, -3) == 0
 
 def test_multiply():
     assert multiply(10, 5) == 50
@@ -18,7 +19,12 @@ def test_multiply():
 def test_divide():
     assert divide(10, 5) == 2.0
     assert divide(7, 2) == 3.5
+    assert divide(-9, 3) == -3.0
 
 def test_divide_by_zero():
     with pytest.raises(ValueError):
         divide(10, 0)
+
+def test_divide_by_zero_message():
+    with pytest.raises(ValueError, match="0으로 나눌 수 없습니다."):
+        divide(5, 0)
