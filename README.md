@@ -18,3 +18,9 @@ python calculator.py
 - 빼기
 - 곱하기
 - 나누기
+
+## 테스트 실행
+
+```bash
+pytest test_calculator.py -v
+```
